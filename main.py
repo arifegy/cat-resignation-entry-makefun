@@ -36,6 +36,9 @@ def main() -> int:
     if not 1 <= char_count <= 200:
         print(f"Invalid character count: {char_count} (must be 1-200)", file=sys.stderr)
         return 1
+    if "\n" in LINE or "\r" in LINE:
+        print("Invalid entry: resignation must be a single line", file=sys.stderr)
+        return 1
 
     path = write_entry(LINE)
     print(LINE)
